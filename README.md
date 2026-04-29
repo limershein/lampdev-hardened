@@ -128,4 +128,6 @@ When testing the bootc image in container mode (`test-container.sh`), the script
 
 ## License
 
-This project is provided as a demonstration and learning resource. Red Hat container images are subject to the [Red Hat EULA](https://www.redhat.com/en/about/red-hat-end-user-license-agreements).
+This project is licensed under the [Apache License, Version 2.0](LICENSE).
+
+Red Hat container images used by this project are subject to the [Red Hat EULA](https://www.redhat.com/en/about/red-hat-end-user-license-agreements).
