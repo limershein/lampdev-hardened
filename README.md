@@ -25,7 +25,6 @@ All application container images are [logically bound](https://docs.redhat.com/e
 ```
 lampdev-hardened/
 ├── Containerfile.bootc          # RHEL 10 bootc image definition
-├── Containerfile                # Standalone PHP container (for podman-compose)
 ├── podman-compose.yml           # Standalone dev compose file
 ├── config.toml                  # VM user/disk config for bootc-image-builder
 ├── build-bootc.sh               # Build the bootc container image
