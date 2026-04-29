@@ -24,6 +24,12 @@ podman exec "$NAME" bash -c '
   mkdir -p /usr/lib/bootc/storage
 '
 
+echo "Provisioning podman secrets..."
+podman exec "$NAME" /usr/local/bin/setup-secrets.sh
+
+echo "Generated credentials:"
+podman exec "$NAME" cat /root/lamp-secrets-generated.txt
+
 echo "Pulling container images inside bootc..."
 podman exec "$NAME" podman pull registry.access.redhat.com/hi/mariadb:latest
 podman exec "$NAME" podman pull registry.access.redhat.com/hi/php:latest-fpm

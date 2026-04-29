@@ -3,9 +3,9 @@ services:
   mariadb:
     image: registry.access.redhat.com/hi/mariadb:latest
     environment:
-      MARIADB_ROOT_PASSWORD: rootpass
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
       MARIADB_USER: appuser
-      MARIADB_PASSWORD: apppass
+      MARIADB_PASSWORD: ${MARIADB_APP_PASSWORD}
       MARIADB_DATABASE: hellodb
     volumes:
       - db-data:/var/lib/mysql:Z
@@ -19,7 +19,7 @@ services:
     environment:
       DB_HOST: mariadb
       DB_USER: appuser
-      DB_PASS: apppass
+      DB_PASS: ${MARIADB_APP_PASSWORD}
       DB_NAME: hellodb
     depends_on:
       - mariadb

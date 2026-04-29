@@ -1,7 +1,7 @@
 [Unit]
 Description=PHP-FPM application server (Red Hat Hardened Image)
-Requires=mariadb.service
-After=mariadb.service
+Requires=mariadb.service lamp-secrets.service
+After=mariadb.service lamp-secrets.service
 Before=httpd.service
 
 [Container]
@@ -11,7 +11,7 @@ ContainerName=php-fpm
 Network=lamp.network
 Environment=DB_HOST=mariadb
 Environment=DB_USER=appuser
-Environment=DB_PASS=apppass
+Secret=mariadb_app_password,type=env,target=DB_PASS
 Environment=DB_NAME=hellodb
 Volume=/srv/www:/var/www/html:z
 

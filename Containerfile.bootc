@@ -24,5 +24,11 @@ RUN ln -s /usr/share/containers/systemd/mariadb.container \
     ln -s /usr/share/containers/systemd/httpd.container \
       /usr/lib/bootc/bound-images.d/httpd.container
 
+# Copy secret provisioning script and systemd service
+COPY setup-secrets.sh /usr/local/bin/setup-secrets.sh
+RUN chmod 755 /usr/local/bin/setup-secrets.sh
+COPY systemd/lamp-secrets.service /usr/lib/systemd/system/lamp-secrets.service
+RUN systemctl enable lamp-secrets.service
+
 # Open port 8080 for the web application
 RUN firewall-offline-cmd --add-port=8080/tcp
