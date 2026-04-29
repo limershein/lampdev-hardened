@@ -1,0 +1,21 @@
+[Unit]
+Description=MariaDB database server (Red Hat Hardened Image)
+Before=php-fpm.service
+
+[Container]
+Image=registry.access.redhat.com/hi/mariadb:latest
+GlobalArgs=--storage-opt=additionalimagestore=/usr/lib/bootc/storage
+ContainerName=mariadb
+Network=lamp.network
+PublishPort=3306:3306
+Environment=MARIADB_ROOT_PASSWORD=rootpass
+Environment=MARIADB_USER=appuser
+Environment=MARIADB_PASSWORD=apppass
+Environment=MARIADB_DATABASE=hellodb
+Volume=mariadb-data.volume:/var/lib/mysql:Z
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target default.target

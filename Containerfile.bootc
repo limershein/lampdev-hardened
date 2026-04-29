@@ -1,0 +1,28 @@
+FROM registry.redhat.io/rhel10/rhel-bootc:latest
+
+# Install firewalld for port management
+RUN dnf -y install firewalld && dnf clean all
+
+# Copy the PHP application
+COPY app/ /srv/www/
+
+# Copy the httpd proxy config
+COPY httpd/proxy-php.conf /etc/httpd/conf.d/proxy-php.conf
+
+# Copy quadlet unit files
+COPY quadlets/lamp.network      /usr/share/containers/systemd/lamp.network
+COPY quadlets/mariadb-data.volume /usr/share/containers/systemd/mariadb-data.volume
+COPY quadlets/mariadb.container /usr/share/containers/systemd/mariadb.container
+COPY quadlets/php-fpm.container /usr/share/containers/systemd/php-fpm.container
+COPY quadlets/httpd.container   /usr/share/containers/systemd/httpd.container
+
+# Create logically bound image symlinks so bootc pre-fetches the container images
+RUN ln -s /usr/share/containers/systemd/mariadb.container \
+      /usr/lib/bootc/bound-images.d/mariadb.container && \
+    ln -s /usr/share/containers/systemd/php-fpm.container \
+      /usr/lib/bootc/bound-images.d/php-fpm.container && \
+    ln -s /usr/share/containers/systemd/httpd.container \
+      /usr/lib/bootc/bound-images.d/httpd.container
+
+# Open port 8080 for the web application
+RUN firewall-offline-cmd --add-port=8080/tcp

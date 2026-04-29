@@ -1,0 +1,38 @@
+version: "3"
+services:
+  mariadb:
+    image: registry.access.redhat.com/hi/mariadb:latest
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpass
+      MARIADB_USER: appuser
+      MARIADB_PASSWORD: apppass
+      MARIADB_DATABASE: hellodb
+    volumes:
+      - db-data:/var/lib/mysql:Z
+    ports:
+      - "3306:3306"
+
+  php-fpm:
+    image: registry.access.redhat.com/hi/php:latest-fpm
+    volumes:
+      - ./app:/var/www/html:z
+    environment:
+      DB_HOST: mariadb
+      DB_USER: appuser
+      DB_PASS: apppass
+      DB_NAME: hellodb
+    depends_on:
+      - mariadb
+
+  httpd:
+    image: registry.access.redhat.com/hi/httpd:latest
+    volumes:
+      - ./app:/var/www/html:z,ro
+      - ./httpd/proxy-php.conf:/etc/httpd/conf.d/proxy-php.conf:Z,ro
+    ports:
+      - "8080:8080"
+    depends_on:
+      - php-fpm
+
+volumes:
+  db-data:

@@ -1,0 +1,22 @@
+[Unit]
+Description=PHP-FPM application server (Red Hat Hardened Image)
+Requires=mariadb.service
+After=mariadb.service
+Before=httpd.service
+
+[Container]
+Image=registry.access.redhat.com/hi/php:latest-fpm
+GlobalArgs=--storage-opt=additionalimagestore=/usr/lib/bootc/storage
+ContainerName=php-fpm
+Network=lamp.network
+Environment=DB_HOST=mariadb
+Environment=DB_USER=appuser
+Environment=DB_PASS=apppass
+Environment=DB_NAME=hellodb
+Volume=/srv/www:/var/www/html:z
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target default.target
